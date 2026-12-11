@@ -13,8 +13,8 @@
     <modules>
         <module>libs/event-schemas</module>
         <module>libs/common</module>
-        <!-- enable as you create each service pom:
         <module>services/event-ingestion-service</module>
+        <!-- enable as you create each service pom:
         <module>services/catalog-service</module>
         <module>services/user-profile-service</module>
         <module>services/order-service</module>
@@ -61,7 +61,7 @@
             </dependency>
             <!-- internal modules -->
             <dependency>
-                <groupId>com.threadloop.engine</groupId>
+                <groupId>com.thread.loop.engine</groupId>
                 <artifactId>event-schemas</artifactId>
                 <version>${project.version}</version>
             </dependency>

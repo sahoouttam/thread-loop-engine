@@ -1,0 +1,24 @@
+server:
+    port: 8082
+
+spring:
+    application:
+        name: event-ingestion-service
+    kafka:
+        bootstrap-servers: localhost:9092
+        producer:
+            acks: all
+            key-serializer: org.apache.kafka.common.serialization.StringSerializer
+            value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+            properties:
+                enable.idempotence: true
+                linger.ms: 20
+                batch.size: 32768
+                compression.type: lz4
+                schema.registry.url: http://localhost:8081
+
+management:
+    endpoints:
+        web:
+            exposure:
+                include: health,info,prometheus
