@@ -1,0 +1,67 @@
+{
+  "type": "record",
+  "name": "EventEnvelope",
+  "namespace": "com.thread.loop.engine.events",
+  "doc": "Standard envelope for analytics and domain events.",
+  "fields": [
+    {
+      "name": "eventId",
+      "type": "string",
+      "doc": "Unique identifier for the event (e.g., UUID)."
+    },
+    {
+      "name": "eventType",
+      "type": "string",
+      "doc": "Event type identifier (standardize on one naming convention, e.g., SCREAMING_SNAKE_CASE)."
+    },
+    {
+      "name": "occurredAt",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "Client-reported epoch timestamp in milliseconds when the event occurred (may be clock-skewed)."
+    },
+    {
+      "name": "receivedAt",
+      "type": [
+        "null",
+        {
+          "type": "long",
+          "logicalType": "timestamp-millis"
+        }
+      ],
+      "default": null,
+      "doc": "Epoch millis when the ingestion service received the event."
+    },
+    {
+      "name": "userId",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null,
+      "doc": "Authenticated user identifier, if available."
+    },
+    {
+      "name": "anonymousId",
+      "type": "string",
+      "doc": "Anonymous client or visitor identifier."
+    },
+    {
+      "name": "sessionId",
+      "type": "string",
+      "doc": "Session identifier associated with the event."
+    },
+    {
+      "name": "surface",
+      "type": "string",
+      "doc": "Product surface or platform; validate allowed values at ingestion rather than using an Avro enum."
+    },
+    {
+      "name": "device",
+      "type": "string",
+      "doc": "Device identifier or summary; validate allowed values at ingestion rather than using an Avro enum."
+    }
+  ]
+}
