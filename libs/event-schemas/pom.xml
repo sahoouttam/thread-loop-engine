@@ -38,9 +38,6 @@
                             <outputDirectory>${project.build.directory}/generated-sources/avro</outputDirectory>
                             <stringType>String</stringType>
                             <fieldVisibility>PRIVATE</fieldVisibility>
-                            <imports>
-                                <import>${project.basedir}/src/main/avro/EventEnvelope.avsc</import>
-                            </imports>
                         </configuration>
                     </execution>
                 </executions>

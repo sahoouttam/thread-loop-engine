@@ -1,8 +1,8 @@
 {
   "type": "record",
-  "name": "EventEnvelope",
+  "name": "ProductViewed",
   "namespace": "com.thread.loop.engine.events",
-  "doc": "Standard envelope for analytics and domain events.",
+  "doc": "Event emitted when a user views a product item.",
   "fields": [
     {
       "name": "eventId",
@@ -12,7 +12,8 @@
     {
       "name": "eventType",
       "type": "string",
-      "doc": "Event type identifier (standardize on one naming convention, e.g., SCREAMING_SNAKE_CASE)."
+      "default": "PRODUCT_VIEWED",
+      "doc": "Event type identifier (standardize on one naming convention, e.g., PRODUCT_VIEWED)."
     },
     {
       "name": "occurredAt",
@@ -56,12 +57,32 @@
     {
       "name": "surface",
       "type": "string",
-      "doc": "Product surface or platform; validate allowed values at ingestion rather than using an Avro enum."
+      "doc": "Product surface or platform; validate allowed values at ingestion."
     },
     {
       "name": "device",
       "type": "string",
-      "doc": "Device identifier or summary; validate allowed values at ingestion rather than using an Avro enum."
+      "doc": "Device identifier or summary; validate allowed values at ingestion."
+    },
+    {
+      "name": "requestId",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null,
+      "doc": "Serving or ranking request ID that produced this view (e.g., from a recommendation click) for impression attribution, CTR, and training data."
+    },
+    {
+      "name": "itemId",
+      "type": "string",
+      "doc": "Identifier of the viewed product item."
+    },
+    {
+      "name": "dwellMs",
+      "type": "long",
+      "default": 0,
+      "doc": "Time spent viewing the item in milliseconds (0 when unknown or defaulted during replay/evolution)."
     }
   ]
 }
