@@ -13,9 +13,9 @@ import lombok.Setter;
 @AllArgsConstructor
 public class IngestionResponse {
     
-    private int accepted;
-
     private int total;
+
+    private int accepted;
     
     private int rejectedCount;
     
