@@ -1,0 +1,36 @@
+{
+    "name": "thread-loop-engine",
+    "image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
+    "features": {
+        "ghcr.io/devcontainers/features/java:1": {
+            "version": "21",
+            "installMaven": "true"
+        },
+        "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+        "ghcr.io/devcontainers/features/python:1": {
+            "version": "3.11"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "vscjava.vscode-java-pack",
+                "vmware.vscode-boot-dev-pack",
+                "ms-azuretools.vscode-docker",
+                "redhat.vscode-xml",
+                "redhat.vscode-yaml",
+                "ms-python.python",
+                "humao.rest-client"
+            ],
+            "settings": {
+                "editor.tabSize": 4,
+                "editor.formatOnSave": true,
+                "files.autoSave": "afterDelay",
+                "java.configuration.updateBuildConfiguration": "automatic",
+                "java.saveActions.organizeImports": true,
+                "java.jdt.ls.vmargs": "-Xmx1G"
+            }
+        }
+    },
+    "forwardPorts": [8080, 8081, 8082, 9092, 6379, 5432, 3000]
+}
