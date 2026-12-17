@@ -1,0 +1,39 @@
+server:
+    port: 8084
+
+spring:
+    application:
+        name: recommend-service
+    data:
+        redis:
+            host: localhost
+            port: 6379
+    kafka:
+        bootstrap-servers: localhost:9092
+        producer:
+            acks: all
+            key-serializer: org.apache.kafka.common.serialization.StringSerializer
+            value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+            properties:
+                enable.idempotence: true
+                schema.registry.url: http://localhost:8081
+
+app:
+    topics:
+        impression-served: events.impression
+    trending:
+        window-minutes: 60     # must match stream-processor
+        advance-minutes: 5     # must match stream-processor
+    reco:
+        model-version: trending-v0
+        default-limit: 20
+        max-limit: 50
+
+management:
+    endpoint:
+        health:
+            show-details: always
+    endpoints:
+        web:
+            exposure:
+                include: health,info
