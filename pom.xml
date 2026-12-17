@@ -14,11 +14,11 @@
         <module>libs/event-schemas</module>
         <module>libs/common</module>
         <module>services/event-ingestion-service</module>
+        <module>services/stream-processor</module>
         <!-- enable as you create each service pom:
         <module>services/catalog-service</module>
         <module>services/user-profile-service</module>
         <module>services/order-service</module>
-        <module>services/stream-processor</module>
         <module>services/reco-api-service</module>
         -->
     </modules>
