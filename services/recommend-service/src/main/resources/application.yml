@@ -24,7 +24,7 @@ app:
     trending:
         window-minutes: 60     # must match stream-processor
         advance-minutes: 5     # must match stream-processor
-    reco:
+    recommend:
         model-version: trending-v0
         default-limit: 20
         max-limit: 50
